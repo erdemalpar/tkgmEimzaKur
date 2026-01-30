@@ -34,10 +34,10 @@ Bu projeyi yerel ortamınızda görüntülemek için:
     open index.html
     ```
 
-    **Yöntem 2: Yerel Sunucu (Python)**
-    Daha sağlıklı bir deneyim için yerel sunucu başlatabilirsiniz:
+    **Yöntem 2: Akıllı Kurulum Asistanı (Önerilen)**
+    Sistem taraması ve otomatik kontrollerin çalışması için özel sunucuyu başlatın:
     ```bash
-    python3 -m http.server
+    python3 server.py
     ```
     Ardından tarayıcınızda [http://localhost:8000](http://localhost:8000) adresine gidin.
 
