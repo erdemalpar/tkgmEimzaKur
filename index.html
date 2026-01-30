@@ -156,80 +156,113 @@
                 </div>
             );
 
-            // ADIM 3: MEVCUT DURUM KONTROLÜ
+            // ADIM 3: OTOMATİK SİSTEM TARAMASI
             const Step3_Check = () => {
-                const appName = applicationData[selectedApp].name;
-                const [showUninstallGuide, setShowUninstallGuide] = React.useState(false);
+                const [scanning, setScanning] = React.useState(true);
+                const [report, setReport] = React.useState([]);
 
-                if (showUninstallGuide) {
+                const requirements = applicationData[selectedApp].requirements;
+
+                React.useEffect(() => {
+                    // Tarama Simülasyonu
+                    const timer = setTimeout(() => {
+                        const newReport = requirements.map(req => {
+                            let status = 'unknown'; // unknown, installed, missing
+                            let message = '';
+
+                            if (req.includes('Firefox')) {
+                                // Gerçek Tarayıcı Kontrolü
+                                const ua = window.navigator.userAgent;
+                                if (ua.includes('Firefox/37')) {
+                                    status = 'installed';
+                                    message = 'Harika! Firefox 37.0 kullanıyorsunuz.';
+                                } else if (ua.includes('Firefox')) {
+                                    status = 'missing';
+                                    message = `Farklı bir Firefox sürümü algılandı. EBYS için v37 önerilir.`;
+                                } else {
+                                    status = 'missing';
+                                    message = 'Firefox 37 algılanamadı. EBYS için gereklidir.';
+                                }
+                            } else {
+                                // Diğerleri için Web Güvenlik Kısıtlaması
+                                status = 'unknown';
+                                message = 'Web tarayıcıları kurulu programları denetleyemez. Lütfen kontrol ediniz.';
+                            }
+
+                            return { name: req, status, message };
+                        });
+
+                        setReport(newReport);
+                        setScanning(false);
+
+                        // Kurulu olmayanları installedStatus'ta false yap, kurulu olanları true
+                        const newStatus = {};
+                        newReport.forEach(r => {
+                            if (r.status === 'installed') newStatus[r.name] = true;
+                            else newStatus[r.name] = false;
+                        });
+                        setInstalledStatus(prev => ({ ...prev, ...newStatus }));
+
+                    }, 1500);
+
+                    return () => clearTimeout(timer);
+                }, [selectedApp]);
+
+                if (scanning) {
                     return (
-                        <div className="animate-in fade-in slide-in-from-right-8 duration-500 max-w-2xl mx-auto">
-                            <div className="bg-red-50 p-6 rounded-3xl border border-red-100 mb-6">
-                                <h3 className="text-xl font-bold text-red-800 flex items-center mb-4">
-                                    <Trash2 className="w-6 h-6 mr-2" />
-                                    Uygulamayı Kaldırma Rehberi
-                                </h3>
-                                <div className="space-y-4 text-sm text-red-700">
-                                    <p>Sorun yaşadığınız uygulamayı temiz bir şekilde kaldırmak için:</p>
-                                    <ol className="list-decimal list-inside space-y-2 font-medium">
-                                        <li><b>Başlat</b> menüsüne tıklayın ve <b>Denetim Masası</b> yazıp açın.</li>
-                                        <li><b>Programlar ve Özellikler</b> (veya Program Kaldır) seçeneğine gidin.</li>
-                                        <li>Listeden <b>{appName.split(' ')[0]}</b> veya ilgili bileşeni (örn. Java, Akis) bulun.</li>
-                                        <li>Sağ tıklayıp <b>Kaldır</b> deyin ve işlemleri tamamlayın.</li>
-                                        <li>Bilgisayarınızı yeniden başlatmanız önerilir.</li>
-                                    </ol>
-                                </div>
-                            </div>
-
-                            <div className="flex flex-col gap-3 text-center">
-                                <button onClick={jumpToInstall} className="w-full py-4 bg-emerald-600 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200">
-                                    Kaldırma İşlemini Tamamladım, Kuruluma Geç
-                                </button>
-                                <button onClick={() => setShowUninstallGuide(false)} className="text-slate-400 font-bold text-sm hover:text-slate-600">
-                                    Geri Dön
-                                </button>
-                            </div>
+                        <div className="flex flex-col items-center justify-center py-20 animate-pulse">
+                            <div className="w-16 h-16 border-4 border-red-200 border-t-red-600 rounded-full animate-spin mb-6"></div>
+                            <h3 className="text-xl font-bold text-slate-800">Sistem Gereksinimleri Taranıyor...</h3>
+                            <p className="text-slate-500 mt-2">Tarayıcı ve sistem uyumluluğu kontrol ediliyor.</p>
                         </div>
                     );
                 }
 
                 return (
-                    <div className="animate-in fade-in slide-in-from-right-8 duration-500 max-w-2xl mx-auto text-center">
-                        <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <HelpCircle className="w-10 h-10 text-blue-500" />
-                        </div>
-                        <h2 className="text-2xl font-black text-slate-800 mb-2">Mevcut Durum Kontrolü</h2>
-                        <p className="text-slate-500 mb-8 max-w-md mx-auto">
-                            <b>{appName}</b> uygulaması veya bileşenleri şu an bilgisayarınızda yüklü mü?
-                        </p>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div
-                                onClick={jumpToInstall}
-                                className="bg-white p-6 rounded-3xl border-2 border-slate-100 hover:border-emerald-500 cursor-pointer transition-all group hover:shadow-lg text-left"
-                            >
-                                <div className="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                    <Download className="w-6 h-6 text-emerald-600" />
-                                </div>
-                                <h4 className="font-bold text-lg text-slate-800 mb-1">Hayır, Yüklü Değil</h4>
-                                <p className="text-xs text-slate-500">İlk defa kurulum yapacağım veya daha önce tamamını kaldırdım.</p>
-                            </div>
-
-                            <div
-                                onClick={() => setShowUninstallGuide(true)}
-                                className="bg-white p-6 rounded-3xl border-2 border-slate-100 hover:border-red-500 cursor-pointer transition-all group hover:shadow-lg text-left"
-                            >
-                                <div className="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                    <AlertTriangle className="w-6 h-6 text-red-600" />
-                                </div>
-                                <h4 className="font-bold text-lg text-slate-800 mb-1">Evet, Yüklü / Sorunlu</h4>
-                                <p className="text-xs text-slate-500">Uygulama çalışmıyor, onarmak veya kaldırıp tekrar kurmak istiyorum.</p>
+                    <div className="animate-in fade-in slide-in-from-bottom-8 duration-500 max-w-3xl mx-auto">
+                        <div className="text-center mb-8">
+                            <h2 className="text-2xl font-black text-slate-800 mb-2">Tarama Sonucu</h2>
+                            <div className="flex items-center justify-center gap-2 text-sm text-yellow-600 bg-yellow-50 inline-flex px-4 py-2 rounded-full border border-yellow-100">
+                                <AlertTriangle className="w-4 h-4" />
+                                <span>Güvenlik gereği sadece <b>Tarayıcı Sürümü</b> tam olarak denetlenebilir.</span>
                             </div>
                         </div>
 
-                        <div className="mt-8 text-center">
-                            <button onClick={prevStep} className="text-slate-400 hover:text-slate-600 font-bold text-sm">
-                                ← Uygulama Seçimine Dön
+                        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                            {report.map((item, idx) => (
+                                <div key={idx} className="flex items-center justify-between p-5 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
+                                    <div className="flex items-center gap-4">
+                                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 
+                                            ${item.status === 'installed' ? 'bg-emerald-100 text-emerald-600' :
+                                                item.status === 'missing' ? 'bg-red-100 text-red-600' : 'bg-orange-100 text-orange-600'}`}>
+                                            {item.status === 'installed' ? <CheckCircle2 className="w-6 h-6" /> :
+                                                item.status === 'missing' ? <AlertTriangle className="w-6 h-6" /> : <HelpCircle className="w-6 h-6" />}
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-slate-800">{item.name}</h4>
+                                            <p className={`text-xs font-medium ${item.status === 'installed' ? 'text-emerald-600' : item.status === 'missing' ? 'text-red-500' : 'text-orange-500'}`}>
+                                                {item.message}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="text-right">
+                                        {item.status === 'installed' ? (
+                                            <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">HAZIR</span>
+                                        ) : (
+                                            <span className="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">KURULUM GEREKLİ</span>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex gap-4 justify-center">
+                            <button onClick={prevStep} className="px-6 py-3 text-slate-400 font-bold hover:text-slate-600 transition-colors">
+                                Geri Dön
+                            </button>
+                            <button onClick={() => setStep(4)} className="px-8 py-3 bg-red-600 text-white rounded-2xl font-bold hover:bg-red-700 shadow-lg shadow-red-200 flex items-center transition-transform hover:scale-105">
+                                Onayla ve Kuruluma Geç <ChevronRight className="ml-2 w-5 h-5" />
                             </button>
                         </div>
                     </div>
@@ -242,7 +275,7 @@
                 const activeReq = requirements[activeReqIndex];
                 const detail = softwareDetails[activeReq];
 
-                // Özel Durum: Belgenet için dosya yolu belirleme
+                // Özel Durum: Belgenet ve Firefox için dosya yolu belirleme
                 let downloadUrl = null;
                 let downloadName = '';
 
@@ -260,6 +293,9 @@
                         downloadUrl = './belgenetimzaservisi/linux/signNativeOsService_Linux_1.0.58.zip';
                         downloadName = 'signNativeOsService_Linux.zip';
                     }
+                } else if (activeReq === 'Mozilla Firefox 37') {
+                    downloadUrl = './browsers/Firefox Setup 37.0.1.exe';
+                    downloadName = 'Firefox Setup 37.0.1.exe';
                 }
 
                 const isLocal = detail.type === 'local' && !downloadUrl; // Eğer downloadUrl varsa local muamelesi yapma
