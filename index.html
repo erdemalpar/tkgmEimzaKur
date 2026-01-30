@@ -329,11 +329,30 @@
                                 <span className="font-bold text-slate-800">TKGM Asistan</span>
                             </div>
 
-                            {/* Progres Steps */}
-                            <div className="flex items-center space-x-2">
-                                {[1, 2, 3].map(i => (
-                                    <div key={i} className={`h-2 rounded-full transition-all duration-500 ${step >= i ? 'w-8 bg-red-600' : 'w-2 bg-slate-200'}`} />
-                                ))}
+                            {/* Stepper (Adım Göstergesi) */}
+                            <div className="hidden md:flex items-center">
+                                {[
+                                    { id: 1, label: 'Sistem' },
+                                    { id: 2, label: 'Seçim' },
+                                    { id: 3, label: 'Kurulum' }
+                                ].map((s, idx, arr) => {
+                                    const isActive = step === s.id;
+                                    const isCompleted = step > s.id;
+
+                                    return (
+                                        <div key={s.id} className="flex items-center">
+                                            <div className={`flex items-center space-x-2 ${isActive ? 'text-red-600' : (isCompleted ? 'text-emerald-600' : 'text-slate-300')}`}>
+                                                <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-xs transition-colors ${isActive ? 'border-red-600 bg-red-50' : (isCompleted ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white')}`}>
+                                                    {isCompleted ? <Icons.CheckCircle2 className="w-5 h-5" /> : s.id}
+                                                </div>
+                                                <span className={`text-sm font-bold ${isActive ? 'text-slate-800' : 'text-slate-500'}`}>{s.label}</span>
+                                            </div>
+                                            {idx < arr.length - 1 && (
+                                                <div className={`w-12 h-0.5 mx-4 ${isCompleted ? 'bg-emerald-500' : 'bg-slate-100'}`} />
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     </header>
