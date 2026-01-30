@@ -52,6 +52,7 @@
             const [selectedApp, setSelectedApp] = React.useState('');
             const [installedStatus, setInstalledStatus] = React.useState({});
             const [activeReqIndex, setActiveReqIndex] = React.useState(0);
+            const [scanReport, setScanReport] = React.useState([]); // Taranan sonuçları tutar
 
             // VERİ SETİ
             const applicationData = {
@@ -157,10 +158,11 @@
             );
 
             // ADIM 3: OTOMATİK SİSTEM TARAMASI
-            const Step3_Check = () => {
+            const Step3_Check = ({ onScanComplete }) => {
                 const [scanning, setScanning] = React.useState(true);
-                const [report, setReport] = React.useState([]);
+                const [localReport, setLocalReport] = React.useState([]);
                 const [error, setError] = React.useState(null);
+                const [redirecting, setRedirecting] = React.useState(false);
 
                 const requirements = applicationData[selectedApp].requirements;
 
@@ -170,7 +172,7 @@
                     'Java Runtime Environment': 'java',
                     'Akis Akıllı Kart Paketi': 'akis',
                     'Belgenet İmza Servisi': 'belgenet',
-                    'Sertifika Deposu Güncelleyici': 'unknown', // API'de yoksa manuel
+                    'Sertifika Deposu Güncelleyici': 'unknown',
                     'Tarayıcı Eklentisi (E-Kasaba)': 'unknown'
                 };
 
@@ -183,65 +185,69 @@
                             const systemData = await response.json();
 
                             // 2. Gereksinimleri Analiz Et
+                            let missingCount = 0;
                             const newReport = requirements.map(req => {
                                 const apiKey = apiMap[req];
-                                const data = systemData[apiKey]; // { installed: true/false, version: '...' }
+                                const data = systemData[apiKey];
 
-                                let status = 'missing'; // missing, installed, warning (yanlış versiyon)
+                                let status = 'missing';
                                 let message = '';
+                                let detectedVersion = null;
 
                                 if (!data) {
-                                    // API'nin bilmediği bir şey (örn: Sertifika deposu)
-                                    status = 'unknown';
-                                    message = 'Otomatik kontrol edilemiyor. Lütfen manuel kontrol ediniz.';
+                                    status = 'unknown'; // Manuel kontrol
+                                    message = 'Otomatik kontrol edilemiyor.';
+                                    missingCount++; // Unknown da olsa kurulum ekranına gitmeli
                                 } else if (!data.installed) {
                                     status = 'missing';
                                     message = 'Sisteminizde tespit edilemedi.';
+                                    missingCount++;
                                 } else {
-                                    // SÜRÜM KONTROLLERİ
+                                    detectedVersion = data.version;
                                     if (apiKey === 'firefox') {
                                         if (data.version && data.version.startsWith('37')) {
                                             status = 'installed';
                                             message = `Doğrulandı: Sürüm ${data.version}`;
                                         } else {
-                                            status = 'missing'; // veya warning? Kullanıcı '37 versiyonu' dediği için missing sayabiliriz
-                                            message = `Kurulu Sürüm: ${data.version}. (v37 Gereklidir)`;
+                                            status = 'missing'; // Yanlış versiyon = missing
+                                            message = `Kurulu: ${data.version}. (v37 Gerekli)`;
+                                            missingCount++;
                                         }
                                     } else {
-                                        // Java, Akis, Belgenet için sadece kurulu olması yeterli mi?
-                                        // Kullanıcı "kurulu ise hangi versiyonları kurulu olduğunu ekranda getirecek" dedi.
                                         status = 'installed';
-                                        message = `Tespit Edildi: ${data.version || 'Sürüm bilinmiyor'}`;
+                                        message = `Tespit Edildi: ${data.version || 'v?'}`;
                                     }
                                 }
 
-                                return { name: req, status, message, rawData: data };
+                                return { name: req, status, message, detectedVersion };
                             });
 
-                            setReport(newReport);
+                            setLocalReport(newReport);
+                            onScanComplete(newReport); // App state güncelle
 
-                            // Durum state'ini güncelle (installedStatus)
+                            // Durum state'ini güncelle for checkboxes
                             const newStatus = {};
                             newReport.forEach(r => {
                                 if (r.status === 'installed') newStatus[r.name] = true;
                             });
                             setInstalledStatus(prev => ({ ...prev, ...newStatus }));
 
+                            // OTOMATİK YÖNLENDİRME KARARI
+                            if (missingCount > 0) {
+                                setRedirecting(true);
+                                setTimeout(() => {
+                                    setStep(4); // Kuruluma geç
+                                }, 2500);
+                            }
+
                         } catch (err) {
                             console.error(err);
-                            setError("Tarama sunucusu (server.py) yanıt vermedi. Lütfen 'python3 server.py' komutu ile başlattığınızdan emin olun.");
-
-                            // Fallback: Hepsini unknown yap
-                            const fallbackReport = requirements.map(req => ({
-                                name: req, status: 'unknown', message: 'Sunucu bağlantısı yok.'
-                            }));
-                            setReport(fallbackReport);
+                            setError("Sistem tarama servisi (server.py) yanıt vermedi.");
                         } finally {
                             setScanning(false);
                         }
                     };
 
-                    // Biraz gecikme ekle ki kullanıcı tarama hissini yaşasın
                     const timer = setTimeout(checkSystem, 1500);
                     return () => clearTimeout(timer);
                 }, [selectedApp]);
@@ -251,70 +257,104 @@
                         <div className="flex flex-col items-center justify-center py-20 animate-pulse">
                             <div className="w-16 h-16 border-4 border-red-200 border-t-red-600 rounded-full animate-spin mb-6"></div>
                             <h3 className="text-xl font-bold text-slate-800">Sistem Taranıyor...</h3>
-                            <p className="text-slate-500 mt-2">Yerel disk ve kayıt defteri kontrolleri yapılıyor.</p>
+                            <p className="text-slate-500 mt-2">Yazılımlar ve versiyonlar kontrol ediliyor.</p>
+                        </div>
+                    );
+                }
+
+                if (redirecting) {
+                    return (
+                        <div className="flex flex-col items-center justify-center py-20 animate-in fade-in zoom-in duration-500">
+                            <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mb-6 animate-pulse">
+                                <Settings className="w-10 h-10 text-orange-600" />
+                            </div>
+                            <h3 className="text-2xl font-black text-slate-800">Eksikler Tespit Edildi</h3>
+                            <p className="text-slate-500 mt-2 text-lg">Kurulum adımlarına yönlendiriliyorsunuz...</p>
+                            <div className="mt-6 w-64 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div className="h-full bg-orange-500 animate-[width_2s_ease-in-out_forwards]" style={{ width: '0%' }}></div>
+                            </div>
                         </div>
                     );
                 }
 
                 return (
-                    <div className="animate-in fade-in slide-in-from-bottom-8 duration-500 max-w-3xl mx-auto">
+                    <div className="animate-in fade-in slide-in-from-bottom-8 duration-500 max-w-5xl mx-auto">
                         <div className="text-center mb-8">
-                            <h2 className="text-2xl font-black text-slate-800 mb-2">Tarama Sonucu</h2>
-                            {error ? (
-                                <div className="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm border border-red-100 mb-4">
-                                    <AlertTriangle className="w-4 h-4" /> <b>Hata:</b> {error}
+                            <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+                            </div>
+                            <h2 className="text-2xl font-black text-slate-800 mb-2">Sisteminiz Hazır!</h2>
+                            <p className="text-emerald-600 font-medium">Gerekli tüm yazılımlar eksiksiz algılandı.</p>
+                        </div>
+
+                        <div className="flex flex-col lg:flex-row gap-8 items-start">
+                            {/* Sol: Rapor Listesi */}
+                            <div className="flex-1 w-full bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8 lg:mb-0">
+                                {localReport.map((item, idx) => (
+                                    <div key={idx} className="flex items-center justify-between p-4 border-b border-slate-100 last:border-0">
+                                        <div className="flex items-center gap-3">
+                                            <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                                            <span className="font-bold text-slate-700">{item.name}</span>
+                                        </div>
+                                        <span className="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded font-bold">{item.message}</span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Sağ: Megsis Kontrol Paneli */}
+                            {selectedApp === 'megsis' && (
+                                <div className="w-full lg:w-80 shrink-0">
+                                    <div className="bg-blue-50 rounded-3xl p-6 border border-blue-100">
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center">
+                                                <Settings className="w-6 h-6" />
+                                            </div>
+                                            <div>
+                                                <h4 className="font-bold text-slate-800">Servis Kontrolü</h4>
+                                                <p className="text-[10px] text-slate-500 uppercase font-bold">Yerel E-İmza Servisi</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-3">
+                                            {[
+                                                { label: 'Versiyon Kontrol', url: 'https://localhost:50899/versiyon' },
+                                                { label: 'Terminal Kontrol', url: 'https://localhost:50899/terminalkontrol' },
+                                                { label: 'Sertifika Kontrol', url: 'https://localhost:50899/sertifikakontrol' },
+                                                { label: 'Kart Kontrol', url: 'https://localhost:50899/terminalkartkontrol' }
+                                            ].map((btn, i) => (
+                                                <a
+                                                    key={i}
+                                                    href={btn.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex items-center justify-between p-3 bg-white rounded-xl border border-blue-100 text-sm font-bold text-slate-600 hover:text-blue-600 hover:border-blue-300 transition-all group"
+                                                >
+                                                    {btn.label}
+                                                    <ExternalLink className="w-4 h-4 text-slate-300 group-hover:text-blue-500" />
+                                                </a>
+                                            ))}
+                                        </div>
+
+                                        <div className="mt-4 p-3 bg-blue-100/50 rounded-xl text-xs text-blue-800 leading-relaxed">
+                                            <Info className="w-4 h-4 inline mr-1 -mt-0.5" />
+                                            Bu butonlar <b>50899</b> portunda çalışan yerel servisi kontrol eder.
+                                        </div>
+                                    </div>
                                 </div>
-                            ) : (
-                                <p className="text-slate-500">Sisteminizdeki yazılımlar kontrol edildi.</p>
                             )}
                         </div>
 
-                        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
-                            {report.map((item, idx) => (
-                                <div key={idx} className="flex items-center justify-between p-5 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
-                                    <div className="flex items-center gap-4">
-                                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 
-                                            ${item.status === 'installed' ? 'bg-emerald-100 text-emerald-600' :
-                                                item.status === 'missing' ? 'bg-red-100 text-red-600' : 'bg-orange-100 text-orange-600'}`}>
-                                            {item.status === 'installed' ? <CheckCircle2 className="w-6 h-6" /> :
-                                                item.status === 'missing' ? <AlertTriangle className="w-6 h-6" /> : <HelpCircle className="w-6 h-6" />}
-                                        </div>
-                                        <div>
-                                            <h4 className="font-bold text-slate-800">{item.name}</h4>
-                                            <p className={`text-xs font-medium ${item.status === 'installed' ? 'text-emerald-600' : item.status === 'missing' ? 'text-red-500' : 'text-orange-500'}`}>
-                                                {item.message}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div className="text-right">
-                                        {item.status === 'installed' ? (
-                                            <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">HAZIR</span>
-                                        ) : item.status === 'missing' ? (
-                                            <span className="text-xs font-bold bg-red-100 text-red-700 px-3 py-1 rounded-full whitespace-nowrap">YÜKLENMELİ</span>
-                                        ) : (
-                                            <span className="text-xs font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full whitespace-nowrap">KONTROL ET</span>
-                                        )}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div className="flex gap-4 justify-center">
+                        <div className="flex justify-center mt-8">
                             <button onClick={prevStep} className="px-6 py-3 text-slate-400 font-bold hover:text-slate-600 transition-colors">
                                 Geri Dön
-                            </button>
-                            {/* Her zaman devam etmeye izin veriyoruz, çünkü kullanıcı manuel kurmuş olabilir ve biz algılayamamış olabiliriz */}
-                            <button onClick={() => setStep(4)} className="px-8 py-3 bg-red-600 text-white rounded-2xl font-bold hover:bg-red-700 shadow-lg shadow-red-200 flex items-center transition-transform hover:scale-105">
-                                Onayla ve Kuruluma Geç <ChevronRight className="ml-2 w-5 h-5" />
                             </button>
                         </div>
                     </div>
                 );
             };
 
-            // ADIM 4: KURULUM SİHİRBAZI (Eski Step 3)
-            const Step4_Installation = () => {
+            // ADIM 4: KURULUM SİHİRBAZI
+            const Step4_Installation = ({ scanReport }) => {
                 const requirements = applicationData[selectedApp].requirements;
                 const activeReq = requirements[activeReqIndex];
                 const detail = softwareDetails[activeReq];
@@ -583,8 +623,8 @@
                     <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
                         {step === 1 && <Step1_Analysis />}
                         {step === 2 && <Step2_Selection />}
-                        {step === 3 && <Step3_Check />}
-                        {step === 4 && <Step4_Installation />}
+                        {step === 3 && <Step3_Check onScanComplete={setScanReport} />}
+                        {step === 4 && <Step4_Installation scanReport={scanReport} />}
                     </main>
 
                     <footer className="py-6 text-center text-[10px] font-bold text-slate-300 uppercase tracking-widest">
