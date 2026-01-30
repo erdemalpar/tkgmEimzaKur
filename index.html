@@ -26,7 +26,6 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        // İKONLAR (Inline SVG Bileşenleri)
         const Icons = {
             Settings: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.47a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>,
             Download: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>,
@@ -37,127 +36,56 @@
             Cpu: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></svg>,
             Terminal: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></svg>,
             Copy: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>,
-            FolderOpen: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m6 14 1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-3.21 8.35a2 2 0 0 1-1.94 1.15H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.88a2 2 0 0 1 1.8 1.1L12.5 8H20a2 2 0 0 1 2 2v2" /></svg>
+            FolderOpen: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m6 14 1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-3.21 8.35a2 2 0 0 1-1.94 1.15H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.88a2 2 0 0 1 1.8 1.1L12.5 8H20a2 2 0 0 1 2 2v2" /></svg>,
+            ChevronRight: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m9 18 6-6-6-6" /></svg>,
+            ChevronLeft: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m15 18-6-6 6-6" /></svg>,
+            AlertTriangle: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>,
+            HelpCircle: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>,
+            Trash2: (props) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
         };
 
-        // Lucide importlarını simüle et (Kullanıcının kodu bu isimlerle çağırıyor)
-        const { Settings, Download, CheckCircle2, ShieldCheck, Info, ExternalLink, Cpu, Terminal, Copy, FolderOpen } = Icons;
+        const { Settings, Download, CheckCircle2, ShieldCheck, Info, ExternalLink, Cpu, Terminal, Copy, FolderOpen, ChevronRight, ChevronLeft, AlertTriangle, HelpCircle, Trash2 } = Icons;
 
         const App = () => {
-            const [systemInfo, setSystemInfo] = React.useState({
-                os: 'Tespit ediliyor...',
-                version: '...',
-                arch: '...',
-                platform: '...'
-            });
+            const [step, setStep] = React.useState(1);
+            const [systemInfo, setSystemInfo] = React.useState({ os: '...', version: '...', arch: '...' });
             const [selectedApp, setSelectedApp] = React.useState('');
-            const [installedChecks, setInstalledChecks] = React.useState({});
-            const [copyStatus, setCopyStatus] = React.useState('');
+            const [installedStatus, setInstalledStatus] = React.useState({});
+            const [activeReqIndex, setActiveReqIndex] = React.useState(0);
 
-            // Uygulama seçenekleri ve gereksinimleri
+            // VERİ SETİ
             const applicationData = {
-                'ebys': {
-                    name: 'EBYS (Elektronik Belge Yönetim Sistemi)',
-                    requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Belgenet İmza Servisi'],
-                    description: 'Resmi yazışmalar ve Belgenet üzerinden belge imzalama işlemleri için gereklidir.'
-                },
-                'takbis': {
-                    name: 'TAKBİS (Tapu ve Kadastro Bilgi Sistemi)',
-                    requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Sertifika Deposu Güncelleyici'],
-                    description: 'Tapu tescil, sorgulama ve resmi mülkiyet işlemleri için kullanılır.'
-                },
-                'megsis': {
-                    name: 'MEGSİS (Mekansal Gayrimenkul Sistemi)',
-                    requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Sertifika Deposu Güncelleyici'],
-                    description: 'Kadastro verileri, harita entegrasyonu ve mekansal veri imzalama işlemleri için kullanılır.'
-                },
-                'edevlet': {
-                    name: 'e-Devlet Giriş / Diğer',
-                    requirements: ['Akis Akıllı Kart Paketi', 'Tarayıcı Eklentisi (E-Kasaba)'],
-                    description: 'Genel e-imza kullanımı ve e-devlet girişleri içindir.'
-                }
+                'ebys': { name: 'EBYS (Elektronik Belge Y.S.)', requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Belgenet İmza Servisi'], desc: 'Resmi yazışmalar için.' },
+                'takbis': { name: 'TAKBİS', requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Sertifika Deposu Güncelleyici'], desc: 'Tapu ve Kadastro işlemleri.' },
+                'megsis': { name: 'MEGSİS', requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Sertifika Deposu Güncelleyici'], desc: 'Harita ve Kadastro verileri.' },
+                'edevlet': { name: 'e-Devlet / Diğer', requirements: ['Akis Akıllı Kart Paketi', 'Tarayıcı Eklentisi (E-Kasaba)'], desc: 'Genel e-imza kullanımı.' }
             };
 
-            // Program detayları
             const softwareDetails = {
-                'Java Runtime Environment': {
-                    icon: <Cpu className="w-5 h-5 text-orange-500" />,
-                    type: 'web',
-                    links: { 'default': 'https://www.java.com/en/download/manual.jsp' },
-                    version: 'Resmi Web Sitesi'
-                },
-                'Akis Akıllı Kart Paketi': {
-                    icon: <ShieldCheck className="w-5 h-5 text-blue-500" />,
-                    type: 'web',
-                    links: { 'default': 'https://kamusm.bilgem.tubitak.gov.tr/islemler/surucu_yukleme_servisi/' },
-                    version: 'Kamu SM Sürücü Servisi'
-                },
-                'Belgenet İmza Servisi': {
-                    icon: <Settings className="w-5 h-5 text-emerald-500" />,
-                    type: 'local_network',
-                    basePath: '\\\\tk-paylasim\\ebys\\EBYS KURULUMU\\BELGENET İMZA SERVİSİ',
-                    version: 'Kurum İçi Ağ'
-                },
-                'Sertifika Deposu Güncelleyici': {
-                    icon: <CheckCircle2 className="w-5 h-5 text-indigo-500" />,
-                    type: 'web',
-                    links: { 'default': '#' },
-                    version: '2024.2'
-                },
-                'Tarayıcı Eklentisi (E-Kasaba)': {
-                    icon: <ExternalLink className="w-5 h-5 text-purple-500" />,
-                    type: 'web',
-                    links: { 'default': '#' },
-                    version: 'v3.1'
-                }
+                'Java Runtime Environment': { icon: <Cpu className="w-5 h-5 text-orange-500" />, type: 'web', url: 'https://www.java.com/en/download/manual.jsp', version: 'Resmi Site' },
+                'Akis Akıllı Kart Paketi': { icon: <ShieldCheck className="w-5 h-5 text-blue-500" />, type: 'web', url: 'https://kamusm.bilgem.tubitak.gov.tr/islemler/surucu_yukleme_servisi/', version: 'Kamu SM' },
+                'Belgenet İmza Servisi': { icon: <Settings className="w-5 h-5 text-emerald-500" />, type: 'local', basePath: '\\\\tk-paylasim\\ebys\\EBYS KURULUMU\\BELGENET İMZA SERVİSİ', version: 'Yerel Ağ' },
+                'Sertifika Deposu Güncelleyici': { icon: <CheckCircle2 className="w-5 h-5 text-indigo-500" />, type: 'web', url: 'https://kamusm.bilgem.tubitak.gov.tr', version: '2024.2' },
+                'Tarayıcı Eklentisi (E-Kasaba)': { icon: <ExternalLink className="w-5 h-5 text-purple-500" />, type: 'web', url: 'https://kamusm.bilgem.tubitak.gov.tr', version: 'v3.1' }
             };
 
             React.useEffect(() => {
-                const detectSystem = async () => {
-                    let os = 'Bilinmiyor';
-                    let version = 'Tespit Edilemedi';
-                    let arch = 'x64';
-                    let platform = '';
+                const ua = window.navigator.userAgent;
+                let os = 'Bilinmiyor', arch = 'x64';
+                if (ua.includes('Win')) os = 'Windows';
+                else if (ua.includes('Mac')) os = 'macOS';
+                else if (ua.includes('Linux')) os = 'Linux';
 
-                    const ua = window.navigator.userAgent;
-                    platform = window.navigator.platform; // platform tanımı
-
-                    if (ua.includes('Win')) os = 'Windows';
-                    else if (ua.includes('Mac')) os = 'macOS';
-                    else if (ua.includes('Linux')) os = 'Linux';
-
-                    if (ua.includes('arm64') || (ua.includes('Macintosh') && !ua.includes('Intel'))) {
-                        arch = 'arm64';
-                    } else if (ua.includes('x86_64') || ua.includes('Win64') || ua.includes('x64')) {
-                        arch = 'x64';
-                    } else if (ua.includes('i386') || ua.includes('i686') || platform === 'Win32') {
-                        arch = 'x86';
-                    }
-
-                    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-                        try {
-                            const hints = await navigator.userAgentData.getHighEntropyValues(['platformVersion', 'architecture']);
-                            if (os === 'Windows') {
-                                const major = parseInt(hints.platformVersion.split('.')[0]);
-                                version = major >= 13 ? '11' : '10';
-                            } else if (os === 'macOS') {
-                                version = hints.platformVersion;
-                            }
-                        } catch (e) { }
-                    } else {
-                        if (os === 'Windows') {
-                            if (ua.includes('Windows NT 10.0')) version = '10/11';
-                        } else if (os === 'macOS') {
-                            const match = ua.match(/Mac OS X (\d+[._]\d+[._]\d+)/);
-                            if (match) version = match[1].replace(/_/g, '.');
-                        }
-                    }
-
-                    setSystemInfo({ os, version, arch, platform });
-                };
-
-                detectSystem();
+                setSystemInfo({ os, version: 'Güncel', arch });
             }, []);
+
+            const nextStep = () => setStep(s => s + 1);
+            const prevStep = () => setStep(s => s - 1);
+            const jumpToInstall = () => setStep(4);
+
+            const toggleInstalled = (reqName) => {
+                setInstalledStatus(prev => ({ ...prev, [reqName]: !prev[reqName] }));
+            };
 
             const copyToClipboard = (text) => {
                 const el = document.createElement('textarea');
@@ -166,223 +94,457 @@
                 el.select();
                 document.execCommand('copy');
                 document.body.removeChild(el);
-                setCopyStatus(text);
-                setTimeout(() => setCopyStatus(''), 3000);
             };
 
-            const getLocalPath = (detail) => {
-                // KULLANICI İSTEĞİ: Sadece basePath dönülüyor
-                return detail.basePath;
+            // ADIM 1: SİSTEM ANALİZİ
+            const Step1_Analysis = () => (
+                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="text-center mb-8">
+                        <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
+                            <Terminal className="w-10 h-10 text-red-600" />
+                        </div>
+                        <h2 className="text-2xl font-black text-slate-800">Sisteminiz Hazırlanıyor</h2>
+                        <p className="text-slate-500 mt-2">Kurulum öncesi işletim sisteminiz analiz edildi.</p>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm max-w-md mx-auto">
+                        <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl mb-4">
+                            <span className="text-sm font-bold text-slate-500">İşletim Sistemi</span>
+                            <span className="text-lg font-black text-slate-800">{systemInfo.os}</span>
+                        </div>
+                        <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+                            <span className="text-sm font-bold text-slate-500">Mimari</span>
+                            <span className="text-lg font-black text-slate-800">{systemInfo.arch}</span>
+                        </div>
+                    </div>
+
+                    <div className="mt-8 text-center">
+                        <button onClick={nextStep} className="bg-red-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-red-700 transition-all shadow-lg shadow-red-200 flex items-center mx-auto">
+                            Kuruluma Başla <ChevronRight className="ml-2 w-5 h-5" />
+                        </button>
+                    </div>
+                </div>
+            );
+
+            // ADIM 2: UYGULAMA SEÇİMİ
+            const Step2_Selection = () => (
+                <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+                    <h2 className="text-2xl font-black text-slate-800 mb-6 text-center">Hangi Uygulamayı Kurmak İstiyorsunuz?</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {Object.entries(applicationData).map(([key, data]) => (
+                            <div
+                                key={key}
+                                onClick={() => { setSelectedApp(key); nextStep(); }}
+                                className={`group p-6 rounded-3xl border-2 cursor-pointer transition-all hover:border-red-500 hover:shadow-md bg-white border-slate-100`}
+                            >
+                                <div className="flex items-start justify-between mb-3">
+                                    <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center group-hover:bg-red-50 transition-colors">
+                                        <Settings className="w-6 h-6 text-slate-400 group-hover:text-red-500" />
+                                    </div>
+                                    <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-red-500" />
+                                </div>
+                                <h3 className="font-bold text-lg text-slate-800 mb-1">{data.name}</h3>
+                                <p className="text-sm text-slate-500">{data.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="mt-8 text-center">
+                        <button onClick={prevStep} className="text-slate-400 hover:text-slate-600 font-bold text-sm">
+                            ← Geri Dön
+                        </button>
+                    </div>
+                </div>
+            );
+
+            // ADIM 3: OTOMATİK SİSTEM TARAMASI
+            const Step3_Check = () => {
+                const [scanning, setScanning] = React.useState(true);
+                const [report, setReport] = React.useState([]);
+
+                const requirements = applicationData[selectedApp].requirements;
+
+                React.useEffect(() => {
+                    // Tarama Simülasyonu
+                    const timer = setTimeout(() => {
+                        const newReport = requirements.map(req => {
+                            let status = 'unknown'; // unknown, installed, missing
+                            let message = '';
+
+                            if (req.includes('Firefox')) {
+                                // Gerçek Tarayıcı Kontrolü
+                                const ua = window.navigator.userAgent;
+                                if (ua.includes('Firefox/37')) {
+                                    status = 'installed';
+                                    message = 'Harika! Firefox 37.0 kullanıyorsunuz.';
+                                } else if (ua.includes('Firefox')) {
+                                    status = 'missing';
+                                    message = `Farklı bir Firefox sürümü algılandı. EBYS için v37 önerilir.`;
+                                } else {
+                                    status = 'missing';
+                                    message = 'Firefox 37 algılanamadı. EBYS için gereklidir.';
+                                }
+                            } else {
+                                // Diğerleri için Web Güvenlik Kısıtlaması
+                                status = 'unknown';
+                                message = 'Web tarayıcıları kurulu programları denetleyemez. Lütfen kontrol ediniz.';
+                            }
+
+                            return { name: req, status, message };
+                        });
+
+                        setReport(newReport);
+                        setScanning(false);
+
+                        // Kurulu olmayanları installedStatus'ta false yap, kurulu olanları true
+                        const newStatus = {};
+                        newReport.forEach(r => {
+                            if (r.status === 'installed') newStatus[r.name] = true;
+                            else newStatus[r.name] = false;
+                        });
+                        setInstalledStatus(prev => ({ ...prev, ...newStatus }));
+
+                    }, 1500);
+
+                    return () => clearTimeout(timer);
+                }, [selectedApp]);
+
+                if (scanning) {
+                    return (
+                        <div className="flex flex-col items-center justify-center py-20 animate-pulse">
+                            <div className="w-16 h-16 border-4 border-red-200 border-t-red-600 rounded-full animate-spin mb-6"></div>
+                            <h3 className="text-xl font-bold text-slate-800">Sistem Gereksinimleri Taranıyor...</h3>
+                            <p className="text-slate-500 mt-2">Tarayıcı ve sistem uyumluluğu kontrol ediliyor.</p>
+                        </div>
+                    );
+                }
+
+                return (
+                    <div className="animate-in fade-in slide-in-from-bottom-8 duration-500 max-w-3xl mx-auto">
+                        <div className="text-center mb-8">
+                            <h2 className="text-2xl font-black text-slate-800 mb-2">Tarama Sonucu</h2>
+                            <div className="flex items-center justify-center gap-2 text-sm text-yellow-600 bg-yellow-50 inline-flex px-4 py-2 rounded-full border border-yellow-100">
+                                <AlertTriangle className="w-4 h-4" />
+                                <span>Güvenlik gereği sadece <b>Tarayıcı Sürümü</b> tam olarak denetlenebilir.</span>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                            {report.map((item, idx) => (
+                                <div key={idx} className="flex items-center justify-between p-5 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
+                                    <div className="flex items-center gap-4">
+                                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 
+                                            ${item.status === 'installed' ? 'bg-emerald-100 text-emerald-600' :
+                                                item.status === 'missing' ? 'bg-red-100 text-red-600' : 'bg-orange-100 text-orange-600'}`}>
+                                            {item.status === 'installed' ? <CheckCircle2 className="w-6 h-6" /> :
+                                                item.status === 'missing' ? <AlertTriangle className="w-6 h-6" /> : <HelpCircle className="w-6 h-6" />}
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-slate-800">{item.name}</h4>
+                                            <p className={`text-xs font-medium ${item.status === 'installed' ? 'text-emerald-600' : item.status === 'missing' ? 'text-red-500' : 'text-orange-500'}`}>
+                                                {item.message}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="text-right">
+                                        {item.status === 'installed' ? (
+                                            <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">HAZIR</span>
+                                        ) : (
+                                            <span className="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">KURULUM GEREKLİ</span>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex gap-4 justify-center">
+                            <button onClick={prevStep} className="px-6 py-3 text-slate-400 font-bold hover:text-slate-600 transition-colors">
+                                Geri Dön
+                            </button>
+                            <button onClick={() => setStep(4)} className="px-8 py-3 bg-red-600 text-white rounded-2xl font-bold hover:bg-red-700 shadow-lg shadow-red-200 flex items-center transition-transform hover:scale-105">
+                                Onayla ve Kuruluma Geç <ChevronRight className="ml-2 w-5 h-5" />
+                            </button>
+                        </div>
+                    </div>
+                );
             };
 
-            const toggleCheck = (req) => {
-                setInstalledChecks(prev => ({
-                    ...prev,
-                    [req]: !prev[req]
-                }));
+            // ADIM 4: KURULUM SİHİRBAZI (Eski Step 3)
+            const Step4_Installation = () => {
+                const requirements = applicationData[selectedApp].requirements;
+                const activeReq = requirements[activeReqIndex];
+                const detail = softwareDetails[activeReq];
+
+                // Özel Durum: Belgenet ve Firefox için dosya yolu belirleme
+                let downloadUrl = null;
+                let downloadName = '';
+
+                if (activeReq === 'Belgenet İmza Servisi') {
+                    if (systemInfo.os === 'Windows') {
+                        // Basitçe x64 varsayalım veya systemInfo.arch kullanalım
+                        downloadUrl = systemInfo.arch === 'x64'
+                            ? './belgenetimzaservisi/windows/Belgenet_Imza_x64.msi'
+                            : './belgenetimzaservisi/windows/Belgenet_Imza.msi';
+                        downloadName = systemInfo.arch === 'x64' ? 'Belgenet_Imza_x64.msi' : 'Belgenet_Imza.msi';
+                    } else if (systemInfo.os === 'macOS') {
+                        downloadUrl = './belgenetimzaservisi/macos/TurksatImzaServis_1.0.58.pkg';
+                        downloadName = 'TurksatImzaServis.pkg';
+                    } else if (systemInfo.os === 'Linux') {
+                        downloadUrl = './belgenetimzaservisi/linux/signNativeOsService_Linux_1.0.58.zip';
+                        downloadName = 'signNativeOsService_Linux.zip';
+                    }
+                } else if (activeReq === 'Mozilla Firefox 37') {
+                    downloadUrl = './browsers/Firefox Setup 37.0.1.exe';
+                    downloadName = 'Firefox Setup 37.0.1.exe';
+                }
+
+                const isLocal = detail.type === 'local' && !downloadUrl; // Eğer downloadUrl varsa local muamelesi yapma
+
+                return (
+                    <div className="flex flex-col h-[calc(100vh-200px)] animate-in fade-in zoom-in-95 duration-300">
+                        <div className="flex flex-col md:flex-row gap-6 h-full">
+
+                            {/* Sol: Gereksinim Listesi */}
+                            <div className="w-full md:w-1/3 flex flex-col gap-4 overflow-y-auto pr-2">
+                                <button onClick={() => setStep(3)} className="text-left text-xs font-bold text-slate-400 hover:text-red-600 mb-2 flex items-center">
+                                    <ChevronLeft className="w-4 h-4 mr-1" /> Durum Kontrolüne Dön
+                                </button>
+
+                                {requirements.map((req, idx) => {
+                                    const isDone = installedStatus[req];
+                                    const isActive = idx === activeReqIndex;
+
+                                    return (
+                                        <div
+                                            key={idx}
+                                            onClick={() => setActiveReqIndex(idx)}
+                                            className={`p-4 rounded-2xl border-2 transition-all cursor-pointer relative ${isActive ? 'border-red-500 bg-white shadow-lg ring-2 ring-red-100' : 'border-slate-100 bg-white hover:border-slate-200'} ${isDone ? 'opacity-60 saturate-50' : ''}`}
+                                        >
+                                            <div className="flex items-start gap-4">
+                                                <div className={`mt-1 min-w-[24px] min-h-[24px] flex items-center justify-center rounded-full border ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-slate-100 border-slate-200 text-slate-400'}`}>
+                                                    {isDone ? <CheckCircle2 className="w-4 h-4" /> : <span className="text-xs font-bold">{idx + 1}</span>}
+                                                </div>
+                                                <div className="flex-1">
+                                                    <h4 className={`font-bold text-sm leading-tight ${isActive ? 'text-slate-900' : 'text-slate-600'}`}>{req}</h4>
+                                                    <p className="text-[10px] text-slate-400 mt-1 uppercase font-bold tracking-wider">{softwareDetails[req].version}</p>
+                                                </div>
+                                            </div>
+
+                                            <div onClick={(e) => e.stopPropagation()} className="mt-3 pt-3 border-t border-slate-50 flex items-center justify-between">
+                                                <label className="flex items-center space-x-2 cursor-pointer group">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={isDone || false}
+                                                        onChange={() => toggleInstalled(req)}
+                                                        className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-200"
+                                                    />
+                                                    <span className="text-xs font-medium text-slate-400 group-hover:text-slate-600">Zaten Kurulu</span>
+                                                </label>
+                                                {isActive && <span className="text-[10px] font-black text-red-500 bg-red-50 px-2 py-1 rounded-full">ŞU AN SEÇİLİ</span>}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+
+                                <div className="mt-auto pt-4 border-t border-slate-100">
+                                    <div className="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                                        <h5 className="text-blue-800 font-bold text-sm flex items-center"><Info className="w-4 h-4 mr-2" /> Bilgi</h5>
+                                        <p className="text-xs text-blue-600 mt-1">
+                                            Listeleler arasında gezinerek eksik yazılımlarınızı tamamlayın. Hepsini "Zaten Kurulu" işaretlediğinizde işlem tamamlanır.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Sağ: İçerik Alanı (Iframe) */}
+                            <div className="w-full md:w-2/3 bg-slate-100 rounded-3xl border border-slate-200 overflow-hidden flex flex-col shadow-inner relative">
+                                {!installedStatus[activeReq] ? (
+                                    <>
+                                        <div className="bg-white border-b border-slate-200 p-4 flex items-center justify-between h-16 shrink-0 z-10">
+                                            <div className="flex items-center gap-3 overflow-hidden">
+                                                <div className="bg-slate-100 p-2 rounded-lg text-slate-500">
+                                                    {detail.icon}
+                                                </div>
+                                                <div className="truncate">
+                                                    <h3 className="font-bold text-slate-800 truncate">{activeReq}</h3>
+                                                    <p className="text-xs text-slate-500 truncate">{detail.url || detail.basePath}</p>
+                                                </div>
+                                            </div>
+                                            <div className="flex gap-2 shrink-0">
+                                                {downloadUrl ? (
+                                                    <a href={downloadUrl} download className="flex items-center px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 shadow-md shadow-red-200">
+                                                        <Download className="w-3 h-3 mr-2" />
+                                                        İndir ({systemInfo.os})
+                                                    </a>
+                                                ) : (!isLocal && (
+                                                    <a href={detail.url} target="_blank" className="flex items-center px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-700">
+                                                        <ExternalLink className="w-3 h-3 mr-2" />
+                                                        Yeni Sekmede Aç
+                                                    </a>
+                                                ))}
+                                                {isLocal && (
+                                                    <>
+                                                        <button onClick={() => copyToClipboard(detail.basePath)} className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700">
+                                                            <Copy className="w-3 h-3 mr-2" />
+                                                            Kopyala
+                                                        </button>
+                                                        <button
+                                                            onClick={() => {
+                                                                copyToClipboard(detail.basePath);
+                                                                alert("Web tarayıcıları güvenlik nedeniyle yerel klasörleri doğrudan açamaz.\n\n📂 Adres kopyalandı!\n\nLütfen herhangi bir klasör açıp adres çubuğuna yapıştırın veya Başlat > Çalıştır (Win+R) penceresine yapıştırıp Tamam'a basın.");
+                                                            }}
+                                                            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700"
+                                                        >
+                                                            <FolderOpen className="w-3 h-3 mr-2" />
+                                                            Klasörü Aç
+                                                        </button>
+                                                    </>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex-1 relative bg-white">
+                                            {downloadUrl ? (
+                                                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-50/50">
+                                                    <div className="bg-white p-8 rounded-3xl shadow-xl max-w-sm mx-auto animate-in fade-in zoom-in duration-500">
+                                                        <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                                            <Download className="w-10 h-10 text-red-600" />
+                                                        </div>
+                                                        <h4 className="text-xl font-black text-slate-800 mb-2">Kurulum Dosyası Hazır</h4>
+                                                        <p className="text-sm text-slate-500 mb-6">
+                                                            İşletim sisteminiz <b>{systemInfo.os} ({systemInfo.arch})</b> olarak algılandı. Uygun sürümü aşağıdan indirebilirsiniz.
+                                                        </p>
+
+                                                        <a href={downloadUrl} download className="block w-full py-4 bg-red-600 text-white rounded-2xl font-bold hover:bg-red-700 transition-all shadow-lg shadow-red-200 mb-4 flex items-center justify-center">
+                                                            <Download className="w-5 h-5 mr-2" />
+                                                            İndir: {downloadName}
+                                                        </a>
+
+                                                        <div className="text-xs text-slate-400 font-medium">
+                                                            Alternatif: <span className="underline cursor-pointer" onClick={() => copyToClipboard(detail.basePath)}>Yerel Ağ Yolunu Kopyala</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ) : (isLocal ? (
+                                                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-50/50">
+                                                    <div className="bg-white p-8 rounded-3xl shadow-xl max-w-sm mx-auto">
+                                                        <FolderOpen className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
+                                                        <h4 className="text-lg font-bold text-slate-800 mb-2">Yerel Ağ Dosyası</h4>
+                                                        <p className="text-sm text-slate-500 mb-6">Bu dosya kurum içi ağda bulunmaktadır. Tarayıcı üzerinden doğrudan açılamaz.</p>
+                                                        <div className="bg-slate-100 p-3 rounded-xl text-xs font-mono text-slate-600 break-all border border-slate-200 mb-4 select-all">
+                                                            {detail.basePath}
+                                                        </div>
+                                                        <div className="text-xs font-bold text-emerald-600">
+                                                            Lütfen yolu kopyalayıp Dosya Gezgini'nize yapıştırın.
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <iframe
+                                                        src={detail.url}
+                                                        className="w-full h-full border-0"
+                                                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                                                        title="External Content"
+                                                    />
+                                                    <div className="absolute top-0 left-0 w-full p-2 text-center pointer-events-none">
+                                                        <div className="inline-flex items-center bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-[10px] border border-yellow-200 shadow-sm opacity-80 hover:opacity-100 pointer-events-auto">
+                                                            <AlertTriangle className="w-3 h-3 mr-1" />
+                                                            Site yüklenmezse "Yeni Sekmede Aç" butonunu kullanın.
+                                                        </div>
+                                                    </div>
+                                                </>
+                                            ))}
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="flex-1 flex flex-col items-center justify-center text-center p-8 bg-emerald-50/50">
+                                        <div className="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                                            <CheckCircle2 className="w-12 h-12 text-emerald-600" />
+                                        </div>
+                                        <h3 className="text-2xl font-black text-emerald-900 mb-2">Bu Adım Tamamlandı!</h3>
+                                        <p className="text-emerald-700 max-w-sm">
+                                            Bu yazılımın sisteminizde kurulu olduğunu belirttiniz. Diğer adımlara geçebilir veya kurulumu tamamlayabilirsiniz.
+                                        </p>
+                                        <button
+                                            onClick={() => toggleInstalled(activeReq)}
+                                            className="mt-8 text-sm font-bold text-emerald-600 underline hover:text-emerald-800"
+                                        >
+                                            Hayır, kurulu değil (İşareti Kaldır)
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                );
             };
 
             return (
-                <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+                <div className="min-h-screen bg-white font-sans text-slate-900 flex flex-col">
                     {/* Header */}
-                    <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-                        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
-                            <div className="flex items-center space-x-4">
-                                <div className="w-12 h-12 bg-red-700 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                    <svg viewBox="0 0 100 100" className="w-8 h-8 fill-current">
-                                        <path d="M50 5L10 30V70L50 95L90 70V30L50 5ZM50 15L80 34V66L50 85L20 66V34L50 15Z" />
-                                        <rect x="45" y="35" width="10" height="30" />
-                                        <rect x="35" y="45" width="30" height="10" />
+                    <header className="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 h-16 flex items-center justify-center shadow-sm">
+                        <div className="max-w-6xl w-full px-4 flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center text-white">
+                                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z" />
                                     </svg>
                                 </div>
-                                <div>
-                                    <h1 className="text-lg font-bold text-slate-800 leading-tight">TKGM E-İMZA ASİSTANI</h1>
-                                    <p className="text-xs font-semibold text-red-700 tracking-wider uppercase">Bilgi Teknolojileri Dairesi Başkanlığı</p>
-                                </div>
+                                <span className="font-bold text-slate-800">TKGM Asistan</span>
                             </div>
-                            <div className="hidden sm:flex items-center space-x-4">
-                                <div className="bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-100 flex items-center space-x-2">
-                                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                                    <span className="text-[10px] font-black text-emerald-700 uppercase tracking-widest">TKGM Ağına Bağlı</span>
-                                </div>
+
+                            {/* Stepper (Adım Göstergesi) - 4 ADIM OLDU */}
+                            <div className="hidden md:flex items-center">
+                                {[
+                                    { id: 1, label: 'Sistem' },
+                                    { id: 2, label: 'Seçim' },
+                                    { id: 3, label: 'Kontrol' },
+                                    { id: 4, label: 'Kurulum' }
+                                ].map((s, idx, arr) => {
+                                    const isActive = step === s.id;
+                                    const isCompleted = step > s.id;
+
+                                    const handleStepClick = () => {
+                                        if (s.id === step) return;
+                                        // İleriye atlama koruması: Henüz uygulama seçilmediyse 3. ve 4. adıma geçilemez
+                                        if (s.id > 2 && !selectedApp) {
+                                            alert("Lütfen önce kurulum yapmak istediğiniz uygulamayı seçiniz.");
+                                            return;
+                                        }
+                                        setStep(s.id);
+                                    };
+
+                                    return (
+                                        <div key={s.id} className="flex items-center">
+                                            <div
+                                                onClick={handleStepClick}
+                                                className={`flex items-center space-x-2 cursor-pointer select-none ${isActive ? 'text-red-600' : (isCompleted ? 'text-emerald-600' : 'text-slate-300 hover:text-slate-500')}`}
+                                            >
+                                                <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-xs transition-colors ${isActive ? 'border-red-600 bg-red-50' : (isCompleted ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white')}`}>
+                                                    {isCompleted ? <Icons.CheckCircle2 className="w-5 h-5" /> : s.id}
+                                                </div>
+                                                <span className={`text-sm font-bold ${isActive ? 'text-slate-800' : 'text-slate-500'}`}>{s.label}</span>
+                                            </div>
+                                            {idx < arr.length - 1 && (
+                                                <div className={`w-12 h-0.5 mx-4 ${isCompleted ? 'bg-emerald-500' : 'bg-slate-100'}`} />
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     </header>
 
-                    <main className="max-w-6xl mx-auto px-4 py-8">
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-                            {/* Sol Panel: Sistem Bilgileri */}
-                            <div className="lg:col-span-4 space-y-6">
-                                <section className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
-                                    <h2 className="font-black text-slate-800 mb-6 flex items-center uppercase tracking-tight">
-                                        <Terminal className="w-5 h-5 mr-2 text-red-600" />
-                                        Sistem Analizi
-                                    </h2>
-
-                                    <div className="space-y-3">
-                                        <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                            <span className="text-[10px] font-bold text-slate-400 uppercase block mb-1">İşletim Sistemi</span>
-                                            <p className="text-xl font-black text-slate-800">{systemInfo.os} {systemInfo.version}</p>
-                                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{systemInfo.arch} Mimarisi</span>
-                                        </div>
-
-                                        <div className="pt-4">
-                                            <label className="text-[10px] font-bold text-slate-400 uppercase block mb-2 px-1">Kurulum Hedefi</label>
-                                            <select
-                                                value={selectedApp}
-                                                onChange={(e) => setSelectedApp(e.target.value)}
-                                                className="w-full p-4 bg-white border-2 border-slate-100 rounded-2xl font-bold text-slate-700 focus:border-red-500 transition-all outline-none appearance-none cursor-pointer"
-                                            >
-                                                <option value="">Uygulama Seçin...</option>
-                                                {Object.keys(applicationData).map(key => (
-                                                    <option key={key} value={key}>{applicationData[key].name}</option>
-                                                ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                </section>
-
-                                {selectedApp === 'ebys' && (
-                                    <div className="bg-blue-600 p-6 rounded-3xl text-white shadow-xl shadow-blue-100">
-                                        <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center mb-4">
-                                            <FolderOpen className="w-6 h-6" />
-                                        </div>
-                                        <h4 className="font-bold mb-2">Kurum İçi Paylaşım Notu</h4>
-                                        <p className="text-xs text-blue-100 leading-relaxed font-medium">
-                                            Belgenet İmza Servisi, TKGM yerel ağındaki <b>tk-paylasim</b> sunucusu üzerinden sağlanmaktadır. Lütfen ağ bağlantınızın aktif olduğundan emin olun.
-                                        </p>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Sağ Panel: Gereksinimler */}
-                            <div className="lg:col-span-8">
-                                {!selectedApp ? (
-                                    <div className="bg-white rounded-3xl border-2 border-dashed border-slate-200 h-full min-h-[400px] flex flex-col items-center justify-center text-slate-400 p-12 text-center">
-                                        <Settings className="w-16 h-16 opacity-10 mb-6 animate-spin-slow" />
-                                        <h3 className="text-xl font-bold text-slate-700">Başlamak İçin Uygulama Seçin</h3>
-                                        <p className="max-w-xs mt-2 text-sm font-medium italic">Seçtiğiniz uygulamaya göre sisteminiz için gerekli tüm sürücüler burada listelenecektir.</p>
-                                    </div>
-                                ) : (
-                                    <div className="space-y-6">
-                                        <div className="flex items-center justify-between px-2">
-                                            <h3 className="text-2xl font-black text-slate-800 tracking-tight">Gerekli Yazılımlar</h3>
-                                            <div className="flex items-center space-x-2">
-                                                <span className="w-2 h-2 bg-red-600 rounded-full animate-pulse" />
-                                                <span className="text-[10px] font-black text-slate-500 uppercase">Filtre: {systemInfo.os}</span>
-                                            </div>
-                                        </div>
-
-                                        <div className="grid gap-4">
-                                            {applicationData[selectedApp].requirements.map((req, index) => {
-                                                const detail = softwareDetails[req];
-                                                const isInstalled = installedChecks[req];
-                                                const isLocal = detail.type === 'local_network';
-                                                const localPath = isLocal ? getLocalPath(detail) : '';
-
-                                                return (
-                                                    <div
-                                                        key={index}
-                                                        className={`bg-white p-6 rounded-3xl border-2 transition-all duration-300 ${isInstalled ? 'border-emerald-500 shadow-md' : 'border-transparent shadow-sm'}`}
-                                                    >
-                                                        <div className="flex flex-col md:flex-row justify-between gap-6">
-                                                            <div className="flex items-center space-x-5">
-                                                                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${isInstalled ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
-                                                                    {isInstalled ? <CheckCircle2 className="w-8 h-8" /> : detail.icon}
-                                                                </div>
-                                                                <div>
-                                                                    <h4 className="font-black text-slate-800 text-lg leading-tight">{req}</h4>
-                                                                    <p className="text-[10px] font-bold text-slate-400 uppercase mt-1">
-                                                                        {detail.version}
-                                                                    </p>
-                                                                </div>
-                                                            </div>
-
-                                                            <div className="flex items-center gap-2">
-                                                                {isLocal ? (
-                                                                    <div className="flex flex-col w-full md:w-auto gap-2">
-                                                                        <div className="flex gap-2">
-                                                                            <button
-                                                                                onClick={() => copyToClipboard(localPath)}
-                                                                                className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 rounded-2xl text-xs font-bold transition-all ${copyStatus === localPath ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white hover:bg-slate-700'}`}
-                                                                            >
-                                                                                <Copy className="w-4 h-4" />
-                                                                                <span>{copyStatus === localPath ? 'Kopyalandı!' : 'Yolu Kopyala'}</span>
-                                                                            </button>
-                                                                            <button
-                                                                                onClick={() => toggleCheck(req)}
-                                                                                className={`p-3 rounded-2xl transition-all border-2 ${isInstalled ? 'bg-emerald-50 border-emerald-200 text-emerald-600' : 'bg-white border-slate-100 text-slate-300'}`}
-                                                                            >
-                                                                                <CheckCircle2 className="w-6 h-6" />
-                                                                            </button>
-                                                                        </div>
-                                                                        <p className="text-[10px] text-slate-400 font-medium max-w-[200px]">
-                                                                            Yolu kopyalayıp dosya gezginine yapıştırarak ilgili işletim sistemi klasöründen <b>.msi</b> dosyasını çalıştırın.
-                                                                        </p>
-                                                                    </div>
-                                                                ) : (
-                                                                    <div className="flex gap-2 w-full md:w-auto">
-                                                                        <a
-                                                                            href={detail.links.default}
-                                                                            target="_blank"
-                                                                            rel="noreferrer"
-                                                                            className="flex-1 flex items-center justify-center space-x-2 bg-red-700 text-white px-6 py-3 rounded-2xl text-xs font-bold hover:bg-red-800 transition-all"
-                                                                        >
-                                                                            <Download className="w-4 h-4" />
-                                                                            <span>Siteye Git</span>
-                                                                        </a>
-                                                                        <button
-                                                                            onClick={() => toggleCheck(req)}
-                                                                            className={`p-3 rounded-2xl transition-all border-2 ${isInstalled ? 'bg-emerald-50 border-emerald-200 text-emerald-600' : 'bg-white border-slate-100 text-slate-300'}`}
-                                                                        >
-                                                                            <CheckCircle2 className="w-6 h-6" />
-                                                                        </button>
-                                                                    </div>
-                                                                )}
-                                                            </div>
-                                                        </div>
-
-                                                        {isLocal && copyStatus === localPath && (
-                                                            <div className="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-100 animate-in fade-in duration-300">
-                                                                <p className="text-[10px] text-emerald-800 font-bold flex items-center">
-                                                                    <Info className="w-3 h-3 mr-2" />
-                                                                    Yol kopyalandı. Windows + R tuşlarına basıp yapıştırabilir veya Dosya Gezgini adres çubuğuna ekleyebilirsiniz.
-                                                                </p>
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-
-                                        {/* Progress Card */}
-                                        <div className="bg-white p-8 rounded-[40px] border border-slate-200 shadow-sm">
-                                            <div className="flex items-end justify-between mb-4">
-                                                <div>
-                                                    <p className="text-[10px] font-black text-slate-400 uppercase mb-1 tracking-widest">Kurulum Tamamlanma</p>
-                                                    <h5 className="text-2xl font-black text-slate-800">
-                                                        {Math.round((Object.values(installedChecks).filter(Boolean).length / applicationData[selectedApp].requirements.length) * 100)}%
-                                                    </h5>
-                                                </div>
-                                            </div>
-                                            <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
-                                                <div
-                                                    className="bg-red-600 h-full transition-all duration-700 ease-out"
-                                                    style={{ width: `${(Object.values(installedChecks).filter(Boolean).length / applicationData[selectedApp].requirements.length) * 100}%` }}
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+                    <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+                        {step === 1 && <Step1_Analysis />}
+                        {step === 2 && <Step2_Selection />}
+                        {step === 3 && <Step3_Check />}
+                        {step === 4 && <Step4_Installation />}
                     </main>
 
-                    <footer className="mt-20 py-12 bg-white border-t border-slate-200 text-center">
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                            T.C. TAPU VE KADASTRO GENEL MÜDÜRLÜĞÜ — BİLGİ TEKNOLOJİLERİ DAİRESİ BAŞKANLIĞI
-                        </p>
+                    <footer className="py-6 text-center text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+                        TKGM Bilgi Teknolojileri Dairesi Başkanlığı
                     </footer>
                 </div>
             );
