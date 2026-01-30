@@ -6,13 +6,13 @@ Bu proje, TKGM (Tapu ve Kadastro Genel Müdürlüğü) E-İmza kurulum süreçle
 
 Projenin canlı önizlemesine aşağıdaki linkten ulaşabilirsiniz:
 
-**[Canlı Demo Görüntüle](https://erdemalpar.github.io/tkgmEimzaKur/tkgmEimzaKur.html)**
+**[Canlı Demo Görüntüle](https://erdemalpar.github.io/tkgmEimzaKur/)**
 
 > Not: Demo sayfasının çalışması için GitHub Pages ayarlarının (Settings > Pages) yapılmış olması gerekmektedir.
 
 ## 📁 İçerik
 
-- **tkgmEimzaKur.html**: E-imza kurulum adımlarını içeren ana HTML dosyası.
+- **index.html**: E-imza kurulum adımlarını içeren ana HTML dosyası (Single Page App).
 
 ## 🛠️ Kurulum
 
@@ -22,7 +22,7 @@ Bu projeyi yerel ortamınızda görüntülemek için:
    ```bash
    git clone https://github.com/erdemalpar/tkgmEimzaKur.git
    ```
-2. `tkgmEimzaKur.html` dosyasını tarayıcınızda açın.
+2. `index.html` dosyasını tarayıcınızda açın.
 
 ## 🤝 Katkıda Bulunma
 
