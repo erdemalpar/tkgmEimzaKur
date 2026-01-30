@@ -339,9 +339,21 @@
                                     const isActive = step === s.id;
                                     const isCompleted = step > s.id;
 
+                                    const handleStepClick = () => {
+                                        if (s.id === step) return;
+                                        if (s.id === 3 && !selectedApp) {
+                                            alert("Lütfen önce kurulum yapmak istediğiniz uygulamayı seçiniz.");
+                                            return;
+                                        }
+                                        setStep(s.id);
+                                    };
+
                                     return (
                                         <div key={s.id} className="flex items-center">
-                                            <div className={`flex items-center space-x-2 ${isActive ? 'text-red-600' : (isCompleted ? 'text-emerald-600' : 'text-slate-300')}`}>
+                                            <div
+                                                onClick={handleStepClick}
+                                                className={`flex items-center space-x-2 cursor-pointer select-none ${isActive ? 'text-red-600' : (isCompleted ? 'text-emerald-600' : 'text-slate-300 hover:text-slate-500')}`}
+                                            >
                                                 <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-xs transition-colors ${isActive ? 'border-red-600 bg-red-50' : (isCompleted ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white')}`}>
                                                     {isCompleted ? <Icons.CheckCircle2 className="w-5 h-5" /> : s.id}
                                                 </div>
