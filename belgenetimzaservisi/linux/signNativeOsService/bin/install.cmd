@@ -1,0 +1,1 @@
+call service\service.bat install

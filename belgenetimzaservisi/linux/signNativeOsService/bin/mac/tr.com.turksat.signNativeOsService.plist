@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <key>Label</key>
+        <string>signNativeOsService</string>
+
+        <key>ProgramArguments</key>
+        <array>
+            <string>/usr/bin/java</string>
+            <string>-jar</string>
+            <string>-Xmx1024m</string>
+            <string>/Library/TurksatImzaServis/signNativeOsService-1.0-SNAPSHOT-jar-with-dependencies.jar</string>
+        </array>
+        <key>RunAtLoad</key>
+        <true/>
+        <key>StandardErrorPath</key>
+        <string>/tmp/TurksatImzaServis/signNativeOsServiceErr.log</string>
+        <key>StandardOutPath</key>
+        <string>/tmp/TurksatImzaServis/signNativeOsServiceOut.log</string>
+    </dict>
+</plist>

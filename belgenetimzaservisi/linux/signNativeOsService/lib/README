@@ -1,0 +1,38 @@
+Setup
+
+Windows :
+BelgenetServiceInstaller.exe //IS//TurksatImza  ^
+    --DisplayName="TurksatImza" --Description="Doesn't really do anything"  ^
+    --Install=c:\TurksatImza\bin\BelgenetServiceInstaller.exe  ^
+    --Startup=auto  ^
+    --Jvm=auto  ^
+    --Classpath=C:\TurksatImza\lib\signNativeOsService.jar  ^
+    --StartMode=jvm  ^
+    --StartClass=tr.com.turksat.Main  ^
+    --StartParams="-Dstart=start"  ^
+    --StartMethod=start ^
+    --StopMode=jvm ^
+    --StopClass=tr.com.turksat.Main ^
+    --StopMethod=stop ^
+	--LogPath=C:\TurksatImza\logs
+
+sc config TurksatImza start=auto
+
+certutil -addstore "CA" "c:\TurksatImza\cert\turksat.cer"
+
+GUI Edit,
+prunmgr.exe //ES//TurksatImza
+
+MAC OS X:
+Install
+sudo launchctl load /Library/LaunchDaemons/tr.com.turksat.signNativeOsService.plist
+Uninstall
+sudo launchctl unload /Library/LaunchDaemons/tr.com.turksat.signNativeOsService.plist
+Start,
+sudo launchctl start signNativeOsService
+Logs ,
+/tmp/
+
+
+Windows Exe İmzalama,
+signtool.exe sign /t http://timestamp.verisign.com/scripts/timstamp.dll /f "c:\OS201610138781.pfx" /p Turksat2016Turksat2016 /d belgenet-service.exe belgenet-service.exe
