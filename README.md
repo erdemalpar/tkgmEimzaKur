@@ -22,7 +22,24 @@ Bu projeyi yerel ortamınızda görüntülemek için:
    ```bash
    git clone https://github.com/erdemalpar/tkgmEimzaKur.git
    ```
-2. `index.html` dosyasını tarayıcınızda açın.
+2. Proje dizinine girin:
+   ```bash
+   cd tkgmEimzaKur
+   ```
+
+3.  Projeyi başlatmak için aşağıdaki yöntemlerden birini kullanabilirsiniz:
+
+    **Yöntem 1: Doğrudan Açma (MacOS)**
+    ```bash
+    open index.html
+    ```
+
+    **Yöntem 2: Yerel Sunucu (Python)**
+    Daha sağlıklı bir deneyim için yerel sunucu başlatabilirsiniz:
+    ```bash
+    python3 -m http.server
+    ```
+    Ardından tarayıcınızda [http://localhost:8000](http://localhost:8000) adresine gidin.
 
 ## 🤝 Katkıda Bulunma
 
