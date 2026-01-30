@@ -238,10 +238,22 @@
                                                     </a>
                                                 )}
                                                 {isLocal && (
-                                                    <button onClick={() => navigator.clipboard.writeText(detail.basePath)} className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700">
-                                                        <Copy className="w-3 h-3 mr-2" />
-                                                        Yolu Kopyala
-                                                    </button>
+                                                    <>
+                                                        <button onClick={() => copyToClipboard(detail.basePath)} className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700">
+                                                            <Copy className="w-3 h-3 mr-2" />
+                                                            Kopyala
+                                                        </button>
+                                                        <button
+                                                            onClick={() => {
+                                                                copyToClipboard(detail.basePath);
+                                                                alert("Web tarayıcıları güvenlik nedeniyle yerel klasörleri doğrudan açamaz.\n\n📂 Adres kopyalandı!\n\nLütfen herhangi bir klasör açıp adres çubuğuna yapıştırın veya Başlat > Çalıştır (Win+R) penceresine yapıştırıp Tamam'a basın.");
+                                                            }}
+                                                            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700"
+                                                        >
+                                                            <FolderOpen className="w-3 h-3 mr-2" />
+                                                            Klasörü Aç
+                                                        </button>
+                                                    </>
                                                 )}
                                             </div>
                                         </div>
