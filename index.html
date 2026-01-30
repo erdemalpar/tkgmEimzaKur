@@ -241,7 +241,28 @@
                 const requirements = applicationData[selectedApp].requirements;
                 const activeReq = requirements[activeReqIndex];
                 const detail = softwareDetails[activeReq];
-                const isLocal = detail.type === 'local';
+
+                // Özel Durum: Belgenet için dosya yolu belirleme
+                let downloadUrl = null;
+                let downloadName = '';
+
+                if (activeReq === 'Belgenet İmza Servisi') {
+                    if (systemInfo.os === 'Windows') {
+                        // Basitçe x64 varsayalım veya systemInfo.arch kullanalım
+                        downloadUrl = systemInfo.arch === 'x64'
+                            ? './belgenetimzaservisi/windows/Belgenet_Imza_x64.msi'
+                            : './belgenetimzaservisi/windows/Belgenet_Imza.msi';
+                        downloadName = systemInfo.arch === 'x64' ? 'Belgenet_Imza_x64.msi' : 'Belgenet_Imza.msi';
+                    } else if (systemInfo.os === 'macOS') {
+                        downloadUrl = './belgenetimzaservisi/macos/TurksatImzaServis_1.0.58.pkg';
+                        downloadName = 'TurksatImzaServis.pkg';
+                    } else if (systemInfo.os === 'Linux') {
+                        downloadUrl = './belgenetimzaservisi/linux/signNativeOsService_Linux_1.0.58.zip';
+                        downloadName = 'signNativeOsService_Linux.zip';
+                    }
+                }
+
+                const isLocal = detail.type === 'local' && !downloadUrl; // Eğer downloadUrl varsa local muamelesi yapma
 
                 return (
                     <div className="flex flex-col h-[calc(100vh-200px)] animate-in fade-in zoom-in-95 duration-300">
@@ -314,12 +335,17 @@
                                                 </div>
                                             </div>
                                             <div className="flex gap-2 shrink-0">
-                                                {!isLocal && (
+                                                {downloadUrl ? (
+                                                    <a href={downloadUrl} download className="flex items-center px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 shadow-md shadow-red-200">
+                                                        <Download className="w-3 h-3 mr-2" />
+                                                        İndir ({systemInfo.os})
+                                                    </a>
+                                                ) : (!isLocal && (
                                                     <a href={detail.url} target="_blank" className="flex items-center px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-700">
                                                         <ExternalLink className="w-3 h-3 mr-2" />
                                                         Yeni Sekmede Aç
                                                     </a>
-                                                )}
+                                                ))}
                                                 {isLocal && (
                                                     <>
                                                         <button onClick={() => copyToClipboard(detail.basePath)} className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700">
@@ -342,7 +368,28 @@
                                         </div>
 
                                         <div className="flex-1 relative bg-white">
-                                            {isLocal ? (
+                                            {downloadUrl ? (
+                                                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-50/50">
+                                                    <div className="bg-white p-8 rounded-3xl shadow-xl max-w-sm mx-auto animate-in fade-in zoom-in duration-500">
+                                                        <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                                            <Download className="w-10 h-10 text-red-600" />
+                                                        </div>
+                                                        <h4 className="text-xl font-black text-slate-800 mb-2">Kurulum Dosyası Hazır</h4>
+                                                        <p className="text-sm text-slate-500 mb-6">
+                                                            İşletim sisteminiz <b>{systemInfo.os} ({systemInfo.arch})</b> olarak algılandı. Uygun sürümü aşağıdan indirebilirsiniz.
+                                                        </p>
+
+                                                        <a href={downloadUrl} download className="block w-full py-4 bg-red-600 text-white rounded-2xl font-bold hover:bg-red-700 transition-all shadow-lg shadow-red-200 mb-4 flex items-center justify-center">
+                                                            <Download className="w-5 h-5 mr-2" />
+                                                            İndir: {downloadName}
+                                                        </a>
+
+                                                        <div className="text-xs text-slate-400 font-medium">
+                                                            Alternatif: <span className="underline cursor-pointer" onClick={() => copyToClipboard(detail.basePath)}>Yerel Ağ Yolunu Kopyala</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ) : (isLocal ? (
                                                 <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-50/50">
                                                     <div className="bg-white p-8 rounded-3xl shadow-xl max-w-sm mx-auto">
                                                         <FolderOpen className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
@@ -371,7 +418,7 @@
                                                         </div>
                                                     </div>
                                                 </>
-                                            )}
+                                            ))}
                                         </div>
                                     </>
                                 ) : (
