@@ -34,10 +34,15 @@ const App = () => {
       requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Belgenet İmza Servisi'],
       description: 'Resmi yazışmalar ve Belgenet üzerinden belge imzalama işlemleri için gereklidir.'
     },
-    'megsis': {
-      name: 'MEGSİS / Tapu İşlemleri',
+    'takbis': {
+      name: 'TAKBİS (Tapu ve Kadastro Bilgi Sistemi)',
       requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Sertifika Deposu Güncelleyici'],
-      description: 'Kadastro ve harita verileri imzalama işlemleri için kullanılır.'
+      description: 'Tapu tescil, sorgulama ve resmi mülkiyet işlemleri için kullanılır.'
+    },
+    'megsis': {
+      name: 'MEGSİS (Mekansal Gayrimenkul Sistemi)',
+      requirements: ['Java Runtime Environment', 'Akis Akıllı Kart Paketi', 'Sertifika Deposu Güncelleyici'],
+      description: 'Kadastro verileri, harita entegrasyonu ve mekansal veri imzalama işlemleri için kullanılır.'
     },
     'edevlet': {
       name: 'e-Devlet Giriş / Diğer',
@@ -138,8 +143,8 @@ const App = () => {
   };
 
   const getLocalPath = (detail) => {
-    const folder = systemInfo.os.toUpperCase();
-    return `${detail.basePath}\\${folder}`;
+    // Sadece ana dizin kopyalanacak şekilde güncellendi
+    return detail.basePath;
   };
 
   const toggleCheck = (req) => {
@@ -261,7 +266,7 @@ const App = () => {
                             <div>
                               <h4 className="font-black text-slate-800 text-lg leading-tight">{req}</h4>
                               <p className="text-[10px] font-bold text-slate-400 uppercase mt-1">
-                                {detail.version} {isLocal && `• ${systemInfo.os} Klasörü`}
+                                {detail.version}
                               </p>
                             </div>
                           </div>
@@ -285,7 +290,7 @@ const App = () => {
                                   </button>
                                 </div>
                                 <p className="text-[10px] text-slate-400 font-medium max-w-[200px]">
-                                  Yolu kopyalayıp dosya gezginine yapıştırarak <b>.msi</b> dosyasını çalıştırın.
+                                  Yolu kopyalayıp dosya gezginine yapıştırarak ilgili işletim sistemi klasöründen <b>.msi</b> dosyasını çalıştırın.
                                 </p>
                               </div>
                             ) : (
